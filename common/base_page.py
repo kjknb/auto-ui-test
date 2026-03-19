@@ -206,12 +206,12 @@ class BasePage:
     # ==================== 弹窗处理 ====================
 
     def accept_dialog(self):
-        """接受弹窗（alert/confirm）"""
-        self.page.on("dialog", lambda dialog: dialog.accept())
+        """接受弹窗（alert/confirm）—— 只生效一次"""
+        self.page.once("dialog", lambda dialog: dialog.accept())
 
     def dismiss_dialog(self):
-        """取消弹窗"""
-        self.page.on("dialog", lambda dialog: dialog.dismiss())
+        """取消弹窗 —— 只生效一次"""
+        self.page.once("dialog", lambda dialog: dialog.dismiss())
 
     # ==================== Frame ====================
 
