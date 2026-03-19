@@ -1,0 +1,33 @@
+# config/config.yaml
+# 多环境 + 浏览器配置
+
+env: test  # dev / test / prod
+
+env_config:
+  dev:
+    base_url: "http://localhost:3000"
+    headless: false
+    slow_mo: 500        # 操作间隔（毫秒），调试用
+
+  test:
+    base_url: "http://localhost:3000"
+    headless: true
+    slow_mo: 0
+
+  prod:
+    base_url: "https://example.com"
+    headless: true
+    slow_mo: 0
+
+# 浏览器配置
+browser:
+  name: chromium          # chromium / firefox / webkit
+  viewport:
+    width: 1280
+    height: 720
+  timeout: 30000          # 默认超时（毫秒）
+
+# 登录账号（测试数据）
+login:
+  username: "admin"
+  password: "123456"
